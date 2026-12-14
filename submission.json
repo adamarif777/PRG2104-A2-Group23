@@ -1,0 +1,11 @@
+{
+  "group": 23,
+  "dataset": 1,
+  "distinction": "D3",
+  "numericColumns": ["price", "usdprice"],
+  "q1": { "entity": "commodity", "metric": "usdprice", "agg": "mean" },
+  "q2": { "group": "category", "value": "usdprice" },
+  "q3": { "entity": "market", "attr1": "usdprice", "attr2": "price",
+          "op": ">", "threshold": "mean" },
+  "q4": { "entity": "market", "period": "date", "value": "usdprice" }
+}
