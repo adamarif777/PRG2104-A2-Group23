@@ -1,0 +1,8 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
+2020-01-15,Eastern,Kailahun,Kailahun,344,8.28,-10.57,cereals and tubers,Cassava,68,KG,actual,Retail,SLL,1250,0.17
+
+2020-01-15,Eastern,Kailahun,Kailahun,344,8.28,-10.57,cereals and tubers,MissingCols,68
+2020-01-15,Eastern,Kailahun,,344,8.28,-10.57,cereals and tubers,EmptyMarket,68,KG,actual,Retail,SLL,1250,0.17
+2020-01-15,Eastern,Kailahun,Kailahun,344,8.28,-10.57,cereals and tubers,BadNumber,68,KG,actual,Retail,SLL,1250,abc
+2020-01-15,Eastern,Kailahun,Kenema,342,7.88,-11.19,cereals and tubers,Rice,64,KG,actual,Retail,SLL,4100,0.56
+2020-01-15,Eastern,Kailahun,Kailahun,344,8.28,-10.57,cereals and tubers,Cassava,68,KG,actual,Retail,SLL,1250,0.17
