@@ -1,0 +1,7 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
+2020-01-15,Eastern,Kailahun,AlphaMarket,101,8.0,-10.0,cereals and tubers,Beans,50,KG,actual,Retail,SLL,1000.00,10.00
+2020-01-15,Eastern,Kailahun,AlphaMarket,101,8.0,-10.0,cereals and tubers,Rice,64,KG,actual,Retail,SLL,2000.00,10.00
+2020-01-15,Eastern,Kenema,BetaMarket,102,7.8,-11.0,"meat, fish and eggs",Beef,141,KG,actual,Retail,SLL,3000.00,20.00
+2020-01-15,Eastern,Kenema,BetaMarket,102,7.8,-11.0,"meat, fish and eggs",Fish,152,KG,actual,Retail,SLL,5000.00,40.00
+2020-01-15,Western,Urban,GammaMarket,103,8.4,-13.2,pulses and nuts,Peas,155,KG,actual,Retail,SLL,6000.00,50.00
+2020-01-15,Northern,Bombali,DeltaMarket,104,9.2,-12.1,pulses and nuts,Nuts,119,KG,actual,Retail,SLL,9000.00,70.00
