@@ -6,17 +6,6 @@ sealed trait ParseError:
   def record: Int
 
   /** The rejection category this error is counted under in the data-quality report. */
-
-
-cat > src/main/scala/a2/model/ParseError.scala <<'EOF'
-package a2.model
-
-/** Why one CSV record was rejected. Every rejected record yields exactly one value. */
-sealed trait ParseError:
-  /** 1-based number of the record after the header. */
-  def record: Int
-
-  /** The rejection category this error is counted under in the data-quality report. */
   def kind: RejectKind
 
 /** The four rejection categories of the brief, in the order the loader checks them. */
