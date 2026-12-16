@@ -17,3 +17,5 @@ Coder: Lim Kai Yi
 Documenter: Che Hanz
 
 ## Q4 interpretation
+Over 85% of recorded food prices in Seirra Leone since 2017 onwards (16,617 out of 19,519 entries) fall into the lowest USD price tier ($0.06–$3.50), this shows that the most recorded food prices are all heavily concentrated on the lowest price range. Only a small number of entire fall into higher price tiers, only three of the entries reached the highest bucket ($13.85–$17.30).
+
