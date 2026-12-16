@@ -1,1 +1,30 @@
-
+== DATA QUALITY ==
+read|19519
+accepted|19519
+rejected|0
+wrong_column_count|0
+missing_field|0
+bad_number|0
+duplicate|0
+== Q1 ==
+1|Meat (beef)|5.67
+2|Chili (red, dry raw)|4.72
+3|Fish (bonga)|3.81
+4|Fish (herring)|3.65
+5|Oil (vegetable)|1.77
+6|Okra (fresh)|1.70
+== Q2 ==
+cereals and tubers|15.76
+meat, fish and eggs|46.24
+miscellaneous food|14.57
+oil and fats|0.91
+pulses and nuts|11.74
+vegetables and fruits|10.78
+== Q3 ==
+Karene|1.71|40886.15
+== Q4 ==
+0|0.06|3.50|16617
+1|3.50|6.95|2510
+2|6.95|10.40|375
+3|10.40|13.85|14
+4|13.85|17.30|3
