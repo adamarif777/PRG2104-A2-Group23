@@ -2,7 +2,7 @@ package a2.analysis
 
 import a2.model.{GroupShareResult, Row, TopNResult}
 
-/** Unit tests for Distinction D3 single-pass streaming analysis. */
+//Unit tests for Distinction D3 single-pass streaming analysis.
 class StreamingSuite extends munit.FunSuite:
 
   private def makeRow(commodity: String, category: String, usdprice: Double): Row =
@@ -47,8 +47,6 @@ class StreamingSuite extends munit.FunSuite:
     }
 
     val (q1, q2) = StreamingAnalysis.runSinglePass(stream)
-    // Hand calc: 50,000 Rice @ 3.0 -> mean 3.0, sum 150,000; 50,000 Oil @ 1.0 -> mean 1.0, sum 50,000
-    // Grand total = 200,000 -> cereals share = 75.0%, oil share = 25.0%
     assert(!stream.hasNext)
     assertEquals(q1.items.map(x => (x._1, x._2)), List((1, "Rice"), (2, "Oil")))
     assertEqualsDouble(q1.items(0)._3, 3.0, 1e-6)

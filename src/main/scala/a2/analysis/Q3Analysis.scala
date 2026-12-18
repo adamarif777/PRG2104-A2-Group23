@@ -3,20 +3,15 @@ package a2.analysis
 import a2.model.{Analysis, FilteredTopResult, Row}
 import AnalysisHelpers.{meanOf, round2, safeDiv, topN}
 
-/** Q3: Top 35% of markets by mean USD price whose mean local price exceeds the overall market mean. */
+//Q3: Top 35% of markets by mean USD price whose mean local price exceeds the overall market mean.
 object Q3Analysis extends Analysis[FilteredTopResult]:
 
   private val PercentileCut: Double = 35.0
   private val PercentDivisor: Double = 100.0
 
-  /** Section header label for Q3. */
   override val name: String = "Q3"
 
-  /** Computes filtered Top-35% markets by `usdprice` mean where `price` mean exceeds overall mean.
-   *
-   * @param rows accepted dataset rows
-   * @return ordered `(market, meanUsdPrice, meanLocalPrice)` tuples
-   */
+  //Computes filtered Top-35% markets by `usdprice` mean where `price` mean exceeds overall mean.
   override def run(rows: Seq[Row]): FilteredTopResult =
     val grouped: Map[String, (Double, Double, Int)] =
       rows.groupMapReduce(_.market)(r => (r.usdprice, r.price, 1)) {

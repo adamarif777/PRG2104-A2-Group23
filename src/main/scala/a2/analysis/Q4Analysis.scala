@@ -3,20 +3,15 @@ package a2.analysis
 import a2.model.{Analysis, BucketResult, Row}
 import AnalysisHelpers.minMaxOf
 
-/** Q4: Distribution of `usdprice` values across 5 equal-width histogram buckets. */
+//Q4: Distribution of `usdprice` values across 5 equal-width histogram buckets.
 object Q4Analysis extends Analysis[BucketResult]:
 
   private val BucketCount: Int = 5
   private val LastBucketIndex: Int = BucketCount - 1
 
-  /** Section header label for Q4. */
   override val name: String = "Q4"
 
-  /** Computes 5 equal-width buckets over accepted rows' `usdprice`.
-   *
-   * @param rows accepted dataset rows
-   * @return five `(bucketIndex, lowerBound, upperBound, count)` tuples
-   */
+  //Computes 5 equal-width buckets over accepted rows' `usdprice`.
   override def run(rows: Seq[Row]): BucketResult =
     minMaxOf(rows)(_.usdprice) match
       case None =>

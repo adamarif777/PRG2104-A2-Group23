@@ -7,7 +7,6 @@ import java.nio.charset.CodingErrorAction
 import scala.io.{Codec, Source}
 import scala.util.Using
 
-/** Benchmark runner for Distinction D3 comparing single-pass `Iterator` streaming vs `List` loading. */
 object StreamingBenchmark:
 
   private val NanosPerMilli: Double = 1_000_000.0
@@ -16,11 +15,7 @@ object StreamingBenchmark:
     Codec.UTF8
       .onMalformedInput(CodingErrorAction.REPLACE)
       .onUnmappableCharacter(CodingErrorAction.REPLACE)
-
-  /** Runs both the streaming `Iterator` version and the `List` version on a CSV file.
-   *
-   * @param args optional first element specifying the CSV path (defaults to `data/dataset.csv`)
-   */
+  
   def main(args: Array[String]): Unit =
     val path = args.headOption.getOrElse(Loader.DefaultPath)
 
@@ -44,7 +39,7 @@ object StreamingBenchmark:
       case (_, Left(err)) =>
         System.err.println(s"List error: $err")
 
-  /** Streams accepted rows via `Csv.records` and `RowDecoder` without collecting a `List`. */
+  //Streams accepted rows via `Csv.records` and `RowDecoder` without collecting a `List`.
   def runStreaming(path: String): Either[String, (TopNResult, GroupShareResult)] =
     Using(Source.fromFile(path)(using utf8)) { source =>
       val records = Csv.records(source.getLines())
@@ -62,7 +57,7 @@ object StreamingBenchmark:
       .map(e => Option(e.getMessage).getOrElse(e.getClass.getSimpleName))
       .flatten
 
-  /** Loads accepted rows via `Loader.load` into a `List[Row]` before running Q1 and Q2. */
+  //Loads accepted rows via `Loader.load` into a `List[Row]` before running Q1 and Q2.
   def runList(path: String): Either[String, (TopNResult, GroupShareResult)] =
     Loader.load(path).left.map(_.message).map { loaded =>
       val rows: List[Row] = loaded.rows.toList
