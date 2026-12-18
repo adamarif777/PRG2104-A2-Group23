@@ -15,7 +15,8 @@ object StreamingBenchmark:
     Codec.UTF8
       .onMalformedInput(CodingErrorAction.REPLACE)
       .onUnmappableCharacter(CodingErrorAction.REPLACE)
-  
+ 
+  // ai-assisted: #4 (D)
   def main(args: Array[String]): Unit =
     val path = args.headOption.getOrElse(Loader.DefaultPath)
 
