@@ -1,7 +1,7 @@
 package a2.analysis
 
 import a2.model.{Analysis, GroupShareResult, Row}
-import AnalysisHelpers.{groupSum, safeDiv}
+import AnalysisHelpers.safeDiv
 
 //Q2: Percentage share of grand total USD price per food category, sorted by category name.
 object Q2Analysis extends Analysis[GroupShareResult]:
