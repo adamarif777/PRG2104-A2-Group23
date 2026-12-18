@@ -14,6 +14,7 @@ final case class FilteredTopResult(items: Seq[(String, Double, Double)]) extends
 //Equal-width histogram buckets: `(bucketIndex, lower, upper, count)`.
 final case class BucketResult(buckets: Seq[(Int, Double, Double, Int)]) extends AnalysisResult
 
+// ai-assisted: #5 (E)
 trait Analysis[+R]:
   //Section header name
   def name: String
