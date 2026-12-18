@@ -22,5 +22,6 @@ object Main:
       case Right(loaded) =>
         Report.dataQuality(loaded.quality).foreach(println)
         Analyses.foreach { analysis =>
+          // ai-assisted: #4 (D)
           Report.section(analysis.name, analysis.run(loaded.rows)).foreach(println)
         }
