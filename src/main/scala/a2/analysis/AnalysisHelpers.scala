@@ -19,6 +19,7 @@ object AnalysisHelpers:
     xs.sortBy(key).take(math.max(0, n))
 
   //Computes the arithmetic mean of a sequence in a single pass.
+  // ai-assisted: #3 (E)
   def meanOf[A](xs: Seq[A])(extract: A => Double): Double =
     val (sum, count) = xs.foldLeft((0.0, 0)) { case ((accSum, accCount), item) =>
       (accSum + extract(item), accCount + 1)
