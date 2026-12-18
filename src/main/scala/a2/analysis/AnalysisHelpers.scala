@@ -14,6 +14,7 @@ object AnalysisHelpers:
     if denominator == 0.0 then 0.0 else numerator / denominator
 
   //Returns the first `n` elements ordered by a sortable key.
+  // ai-assisted: #1 (E)
   def topN[A, K: Ordering](xs: Seq[A], n: Int)(key: A => K): Seq[A] =
     xs.sortBy(key).take(math.max(0, n))
 
