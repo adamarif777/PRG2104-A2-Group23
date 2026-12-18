@@ -12,6 +12,7 @@ object Q1Analysis extends Analysis[TopNResult]:
 
   //Computes the Top-6 commodities by mean `usdprice`
   override def run(rows: Seq[Row]): TopNResult =
+    // ai-assisted: #3 (E)
     val stats: Map[String, (Double, Int)] =
       rows.groupMapReduce(_.commodity)(r => (r.usdprice, 1)) {
         case ((s1, c1), (s2, c2)) => (s1 + s2, c1 + c2)
