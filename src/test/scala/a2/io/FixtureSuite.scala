@@ -3,6 +3,7 @@ package a2.io
 import a2.analysis.{Q1Analysis, Q2Analysis, Q3Analysis, Q4Analysis}
 import a2.model.RejectKind
 
+// ai-assisted: #6 (T)
 class FixtureSuite extends munit.FunSuite:
 
   private val FixtureDir = "src/test/resources/fixtures/"
