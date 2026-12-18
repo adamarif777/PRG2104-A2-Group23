@@ -12,6 +12,7 @@ object Q2Analysis extends Analysis[GroupShareResult]:
 
   //Computes each category's percentage share of total `usdprice`.
   override def run(rows: Seq[Row]): GroupShareResult =
+    // ai-assisted: #3 (E)
     val (byCategory, grandTotal) =
       rows.foldLeft((Map.empty[String, Double], 0.0)) { case ((accMap, accTotal), r) =>
         val prev = accMap.getOrElse(r.category, 0.0)
