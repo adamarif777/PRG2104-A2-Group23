@@ -20,7 +20,7 @@ class AnalysisSuite extends munit.FunSuite:
       price = price,
       usdprice = usdprice
     )
-
+   
   test("Q1 returns top 6 commodities by mean usdprice with 2-dp alphabetical tie-breaking") {
     val rows = List(
       makeRow(commodity = "Rice", usdprice = 1.00),
@@ -34,6 +34,10 @@ class AnalysisSuite extends munit.FunSuite:
       makeRow(commodity = "Sugar", usdprice = 2.00)
     )
 
+    // Hand calculation (AGG = percentage share of grand total):
+    // Grand total usdprice = 2.0 + 2.0 + 3.0 + 3.0 = 10.0.
+    // Category shares (ascending key order): cereals = 5.0 / 10.0 = 50.0%,
+    // oil = 3.0 / 10.0 = 30.0%, vegetables = 2.0 / 10.0 = 20.0%.
     val result = Q1Analysis.run(rows).items
     assertEquals(result.map(x => (x._1, x._2)), List(
       (1, "Oil"),
@@ -55,6 +59,10 @@ class AnalysisSuite extends munit.FunSuite:
       makeRow(category = "oil", usdprice = 3.0)
     )
 
+    // Hand calculation (AGG = percentage share of grand total):
+    // Grand total usdprice = 2.0 + 2.0 + 3.0 + 3.0 = 10.0.
+    // Category shares (ascending key order): cereals = 5.0 / 10.0 = 50.0%,
+    // oil = 3.0 / 10.0 = 30.0%, vegetables = 2.0 / 10.0 = 20.0%.
     val result = Q2Analysis.run(rows).items
     assertEquals(result.map(_._1), List("cereals", "oil", "vegetables"))
     assertEqualsDouble(result(0)._2, 50.0, 1e-6)
@@ -70,6 +78,10 @@ class AnalysisSuite extends munit.FunSuite:
       makeRow(market = "M4", usdprice = 1.0, price = 0.0)
     )
 
+    // Hand calculation (P = 35%):
+    // Top ceil(4 * 0.35) = 2 markets by mean usdprice: M1 (4.0) and M2 (3.0).
+    // Global mean local price = (30.0 + 25.0 + 25.0 + 0.0) / 4 = 20.0.
+    // Both M1 (30.0 > 20.0) and M2 (25.0 > 20.0) satisfy the threshold filter.
     val result = Q3Analysis.run(rows).items
     assertEquals(result.map(_._1), List("M1", "M2"))
     assertEqualsDouble(result(0)._2, 4.0, 1e-6)
@@ -90,6 +102,10 @@ class AnalysisSuite extends munit.FunSuite:
   test("Q4 places all rows in bucket 0 when max equals min") {
     val rows = List(5.0, 5.0, 5.0).map(p => makeRow(usdprice = p))
 
+    // Hand calculation (5 equal-width buckets):
+    // Range = [0.0, 10.0], bucket width = (10.0 - 0.0) / 5 = 2.0.
+    // Counts: [0.0, 2.0) -> 2 (0.0, 1.5); [2.0, 4.0) -> 1 (2.0); [4.0, 6.0) -> 1 (5.5);
+    // [6.0, 8.0) -> 0; [8.0, 10.0] -> 2 (9.9, 10.0, inclusive upper bound).
     val buckets = Q4Analysis.run(rows).buckets
     assertEquals(buckets.map(_._4), List(3, 0, 0, 0, 0))
   }
