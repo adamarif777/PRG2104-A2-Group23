@@ -34,10 +34,10 @@ class AnalysisSuite extends munit.FunSuite:
       makeRow(commodity = "Sugar", usdprice = 2.00)
     )
 
-    // Hand calculation (AGG = percentage share of grand total):
-    // Grand total usdprice = 2.0 + 2.0 + 3.0 + 3.0 = 10.0.
-    // Category shares (ascending key order): cereals = 5.0 / 10.0 = 50.0%,
-    // oil = 3.0 / 10.0 = 30.0%, vegetables = 2.0 / 10.0 = 20.0%.
+    // Hand calculation (N = 6):
+    // Commodity means: Oil = 3.00, Yam = 2.50, Sugar = 2.00, Rice = (1.00 + 2.00) / 2 = 1.50,
+    // Beans = (1.234 + 1.230) / 2 = 1.232 (1.23 at 2 d.p.), Apple = 1.231 (1.23 at 2 d.p.), Salt = 0.50.
+    // Tie at 1.23 resolved lexicographically ("Apple" before "Beans"); Salt excluded beyond rank 6.
     val result = Q1Analysis.run(rows).items
     assertEquals(result.map(x => (x._1, x._2)), List(
       (1, "Oil"),
