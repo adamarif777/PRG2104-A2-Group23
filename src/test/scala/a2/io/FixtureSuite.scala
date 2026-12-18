@@ -1,7 +1,7 @@
 package a2.io
 
 import a2.analysis.{Q1Analysis, Q2Analysis, Q3Analysis, Q4Analysis}
-import a2.model.{Loaded, RejectKind}
+import a2.model.RejectKind
 
 class FixtureSuite extends munit.FunSuite:
 
