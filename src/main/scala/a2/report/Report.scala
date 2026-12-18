@@ -19,6 +19,7 @@ object Report:
     )
 
   /** Formats one `== Qn ==` section from an [[AnalysisResult]]. */
+  // ai-assisted: #4 (D)
   def section(title: String, result: AnalysisResult): List[String] =
     val header = s"== $title =="
     val body = result match
